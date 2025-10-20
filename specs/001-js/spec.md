@@ -1,116 +1,96 @@
-# Feature Specification: [FEATURE NAME]
+# Feature Specification: JS脚本文件词条替换工具
 
-**Feature Branch**: `[###-feature-name]`  
-**Created**: [DATE]  
+**Feature Branch**: `001-js`  
+**Created**: 2025年10月20日  
 **Status**: Draft  
-**Input**: User description: "$ARGUMENTS"
+**Input**: User description: "生成一个js脚本，用于替换指定文件中的词条，并在原位置生成包含最终词条的文件副本，文件副本以 [原文件名].i18n.[原文件后缀] 命名。注意，所有对话均使用中文回复。"
 
 ## User Scenarios & Testing *(mandatory)*
 
-<!--
-  IMPORTANT: User stories should be PRIORITIZED as user journeys ordered by importance.
-  Each user story/journey must be INDEPENDENTLY TESTABLE - meaning if you implement just ONE of them,
-  you should still have a viable MVP (Minimum Viable Product) that delivers value.
-  
-  Assign priorities (P1, P2, P3, etc.) to each story, where P1 is the most critical.
-  Think of each story as a standalone slice of functionality that can be:
-  - Developed independently
-  - Tested independently
-  - Deployed independently
-  - Demonstrated to users independently
--->
+### User Story 1 - 执行词条替换并生成国际化文件 (Priority: P1)
 
-### User Story 1 - [Brief Title] (Priority: P1)
+用户需要一个工具，能够读取指定的源文件，找到其中的待替换词条，并根据某种映射规则替换这些词条，然后在原文件位置生成一个新的国际化版本文件（以[原文件名].i18n.[原文件后缀]命名）。用户可以在命令行中指定要处理的文件路径，以及词条替换的规则（可能通过配置文件或参数提供）。
 
-[Describe this user journey in plain language]
+**Why this priority**: 这是核心功能，没有这个功能，工具就无法完成其主要任务：生成包含已替换词条的国际化文件。
 
-**Why this priority**: [Explain the value and why it has this priority level]
-
-**Independent Test**: [Describe how this can be tested independently - e.g., "Can be fully tested by [specific action] and delivers [specific value]"]
+**Independent Test**: 可以用一个简单的文本文件测试，其中包含预定义的词条（如"hello"、"world"），运行脚本后验证在原位置生成了正确命名的.i18n文件，且其中的词条已被替换。
 
 **Acceptance Scenarios**:
 
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
-2. **Given** [initial state], **When** [action], **Then** [expected outcome]
+1. **Given** 用户在命令行中提供了一个有效文件路径和词条替换规则, **When** 用户运行JS脚本, **Then** 系统在原文件位置生成一个新文件，文件名格式为[原文件名].i18n.[原文件后缀]，且其中的词条已根据规则被正确替换
+2. **Given** 源文件中没有需要替换的词条, **When** 用户运行JS脚本, **Then** 系统仍生成一个[原文件名].i18n.[原文件后缀]文件，内容与原文件相同
+3. **Given** 用户指定的文件路径无效或文件不存在, **When** 用户运行JS脚本, **Then** 系统输出错误信息，不生成任何文件
 
 ---
 
-### User Story 2 - [Brief Title] (Priority: P2)
+### User Story 2 - 自定义词条替换规则 (Priority: P2)
 
-[Describe this user journey in plain language]
+用户希望能够自定义词条替换的具体规则，可能通过外部配置文件（如JSON）或命令行参数来指定从源词条到目标词条的映射。
 
-**Why this priority**: [Explain the value and why it has this priority level]
+**Why this priority**: 虽然不是最基本的功能，但没有这个功能，工具的实用性将非常有限，因为用户需要能够指定自己的翻译或替换规则。
 
-**Independent Test**: [Describe how this can be tested independently]
+**Independent Test**: 创建一个包含自定义替换规则的JSON配置文件，运行脚本并验证替换结果是否与配置文件中的映射规则一致。
 
 **Acceptance Scenarios**:
 
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
+1. **Given** 用户提供了包含词条映射的JSON配置文件, **When** 用户运行JS脚本并指定该配置文件, **Then** 系统根据配置文件中的规则替换词条
+2. **Given** 用户提供了无效的配置文件（格式错误或缺失必需字段）, **When** 用户运行JS脚本, **Then** 系统输出错误信息，不进行替换操作
 
 ---
 
-### User Story 3 - [Brief Title] (Priority: P3)
+### User Story 3 - 处理多种文件格式 (Priority: P3)
 
-[Describe this user journey in plain language]
+用户可能需要处理不同类型的文件（如.txt、.js、.md等），工具应能处理这些不同格式的文本文件中的词条替换。
 
-**Why this priority**: [Explain the value and why it has this priority level]
+**Why this priority**: 扩展了工具的适用范围，但对最小可行产品不是必需的 - P1用户故事已经涵盖了基本的文件处理。
 
-**Independent Test**: [Describe how this can be tested independently]
+**Independent Test**: 使用不同后缀的文本文件（如.txt、.js、.md）进行测试，验证工具能够正确读取并处理这些文件中的词条替换。
 
 **Acceptance Scenarios**:
 
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
+1. **Given** 用户提供了一个.js文件路径, **When** 用户运行JS脚本, **Then** 系统正确处理.js文件中的词条并生成对应的.i18n文件
+2. **Given** 用户提供了一个.md文件路径, **When** 用户运行JS脚本, **Then** 系统正确处理.md文件中的词条并生成对应的.i18n文件
 
 ---
-
-[Add more user stories as needed, each with an assigned priority]
 
 ### Edge Cases
 
-<!--
-  ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right edge cases.
--->
-
-- What happens when [boundary condition]?
-- How does system handle [error scenario]?
+- 词条替换时遇到大文件（如超过100MB）如何处理内存？
+- 源文件中包含特殊字符或编码（如UTF-16）时如何正确处理？
+- 当目标国际化文件已存在时，是否覆盖或提示用户？
+- 替换规则中存在循环引用或冲突时如何处理？
 
 ## Requirements *(mandatory)*
 
-<!--
-  ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right functional requirements.
--->
-
 ### Functional Requirements
 
-- **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
-- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]  
-- **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
-- **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
-- **FR-005**: System MUST [behavior, e.g., "log all security events"]
+- **FR-001**: 系统必须接收一个文件路径作为输入参数，以指定需要处理的源文件
+- **FR-002**: 系统必须读取并解析源文件的内容
+- **FR-003**: 系统必须能够识别源文件中的待替换词条
+- **FR-004**: 系统必须根据提供的词条替换规则替换源文件中的词条
+- **FR-005**: 系统必须在原文件位置生成一个新文件，其文件名格式为[原文件名].i18n.[原文件后缀]
+- **FR-006**: 系统必须确保生成的国际化文件内容包含所有经过替换的词条
+- **FR-007**: 系统必须保持源文件的原始编码和格式在生成的国际化文件中
+- **FR-008**: 系统必须在命令行中输出处理状态信息（如成功或失败）
+- **FR-009**: 用户必须能够通过配置文件或命令行参数指定词条替换规则
 
 *Example of marking unclear requirements:*
 
-- **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
-- **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+- **FR-010**: 系统必须根据用户提供的yml词条文件进行词条替换，词条格式为$i(i18n_key)替换为$ i('词条')
+- **FR-011**: 系统必须保留原文档格式，仅进行词条替换，不做其他修改
 
 ### Key Entities *(include if feature involves data)*
 
-- **[Entity 1]**: [What it represents, key attributes without implementation]
-- **[Entity 2]**: [What it represents, relationships to other entities]
+- **源文件**: 一个文本文件，包含待替换的词条，由用户提供路径
+- **词条替换规则**: 一个映射表，定义从源词条到目标词条的对应关系
+- **国际化文件**: 经过词条替换后生成的文件，以[原文件名].i18n.[原文件后缀]命名
 
 ## Success Criteria *(mandatory)*
 
-<!--
-  ACTION REQUIRED: Define measurable success criteria.
-  These must be technology-agnostic and measurable.
--->
-
 ### Measurable Outcomes
 
-- **SC-001**: [Measurable metric, e.g., "Users can complete account creation in under 2 minutes"]
-- **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
-- **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"]
-- **SC-004**: [Business metric, e.g., "Reduce support tickets related to [X] by 50%"]
-
+- **SC-001**: 用户能够在30秒内完成一个10KB大小的文本文件的词条替换并生成国际化文件
+- **SC-002**: 系统能够成功处理至少95%的常见文本文件格式（.txt, .js, .json, .md等）
+- **SC-003**: 90%的用户在首次使用时能够成功生成预期的国际化文件，无需额外说明
+- **SC-004**: 文件处理过程中内存使用量不超过源文件大小的5倍
+- **SC-005**: 错误处理机制能够捕获并报告至少90%的常见用户错误（如无效路径、无效配置等）
