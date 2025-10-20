@@ -1,0 +1,34 @@
+{
+  "name": "i18n-tool-qwen",
+  "version": "1.0.0",
+  "description": "A TypeScript command-line tool for replacing translation tokens in files and generating internationalized copies",
+  "main": "dist/cli/i18n-replace.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli/i18n-replace.ts",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "lint": "eslint src --ext .ts"
+  },
+  "bin": {
+    "i18n-replace": "./dist/cli/i18n-replace.js"
+  },
+  "keywords": ["i18n", "internationalization", "translation", "cli"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "yaml": "^2.3.4",
+    "fs-extra": "^11.2.0",
+    "minimist": "^1.2.8",
+    "chalk": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/fs-extra": "^11.0.4",
+    "@types/minimist": "^1.2.5",
+    "typescript": "^5.3.0",
+    "tsx": "^4.7.0",
+    "vitest": "^1.0.0",
+    "@types/chalk": "^2.2.0"
+  }
+}
